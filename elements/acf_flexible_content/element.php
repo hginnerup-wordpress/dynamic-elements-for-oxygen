@@ -8,7 +8,7 @@ use function Breakdance\Elements\c;
 
 \Breakdance\ElementStudio\registerElementForEditing(
     'MyOxygenElements\\AcfFlexibleContent',
-    \Breakdance\Util\getdirectoryPathRelativeToPluginFolder(__DIR__)
+    plugin_relative_path(__DIR__)
 );
 
 class AcfFlexibleContent extends \OxygenElements\Container

@@ -5,12 +5,24 @@
  * Description: Adds Oxygen 6 support for ACF links and Flexible Content.
  * Author: Henrik Nørgaard Ginnerup
  * License: GPLv2
- * Version: 1.0.2
+ * Version: 1.0.3
  */
 
 namespace MyOxygenElements;
 
-use function Breakdance\Util\getDirectoryPathRelativeToPluginFolder;
+/**
+ * A directory of this plugin, relative to WP_PLUGIN_DIR.
+ *
+ * Oxygen's getDirectoryPathRelativeToPluginFolder() only recovers symlinked plugins (is_link()), and a Windows
+ * directory junction is not a link to PHP, so it returned the absolute repository path and no element loaded.
+ * plugin_basename() maps the real path back through WordPress's registered plugin paths for both.
+ */
+function plugin_relative_path(string $dir): string
+{
+    $base = str_replace('\\', '/', (string) realpath(__DIR__));
+    $sub = substr(str_replace('\\', '/', (string) realpath($dir)), strlen($base));
+    return dirname(plugin_basename(__FILE__)) . $sub;
+}
 
 require_once __DIR__ . '/includes/acf-fields.php';
 require_once __DIR__ . '/includes/acf-icons.php';
@@ -31,7 +43,7 @@ add_action('breakdance_loaded', function () {
     );
 
     \Breakdance\ElementStudio\registerSaveLocation(
-        getDirectoryPathRelativeToPluginFolder(__DIR__) . '/elements',
+        plugin_relative_path(__DIR__) . '/elements',
         'MyOxygenElements',
         'element',
         'My Elements',
@@ -39,7 +51,7 @@ add_action('breakdance_loaded', function () {
     );
 
     \Breakdance\ElementStudio\registerSaveLocation(
-        getDirectoryPathRelativeToPluginFolder(__DIR__) . '/macros',
+        plugin_relative_path(__DIR__) . '/macros',
         'MyOxygenElements',
         'macro',
         'My Macros',
@@ -47,7 +59,7 @@ add_action('breakdance_loaded', function () {
     );
 
     \Breakdance\ElementStudio\registerSaveLocation(
-        getDirectoryPathRelativeToPluginFolder(__DIR__) . '/presets',
+        plugin_relative_path(__DIR__) . '/presets',
         'MyOxygenElements',
         'preset',
         'My Presets',

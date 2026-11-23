@@ -6,7 +6,7 @@ require_once WP_PLUGIN_DIR . '/oxygen/subplugins/oxygen-elements/elements/Contai
 
 \Breakdance\ElementStudio\registerElementForEditing(
     'MyOxygenElements\\AcfContainerLink',
-    \Breakdance\Util\getdirectoryPathRelativeToPluginFolder(__DIR__)
+    plugin_relative_path(__DIR__)
 );
 
 class AcfContainerLink extends \OxygenElements\ContainerLink

@@ -6,7 +6,7 @@ require_once WP_PLUGIN_DIR . '/oxygen/subplugins/oxygen-elements/elements/Text/e
 
 \Breakdance\ElementStudio\registerElementForEditing(
     'MyOxygenElements\\AcfLinkText',
-    \Breakdance\Util\getdirectoryPathRelativeToPluginFolder(__DIR__)
+    plugin_relative_path(__DIR__)
 );
 
 class AcfLinkText extends \OxygenElements\Text
