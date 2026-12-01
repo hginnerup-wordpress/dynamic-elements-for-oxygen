@@ -5,7 +5,7 @@
  * Description: Adds Oxygen 6 support for ACF links and Flexible Content.
  * Author: Henrik Nørgaard Ginnerup
  * License: GPLv2
- * Version: 1.0.3
+ * Version: 1.0.4
  */
 
 namespace MyOxygenElements;
@@ -66,3 +66,32 @@ add_action('breakdance_loaded', function () {
         false
     );
 }, 8);
+
+/**
+ * Oxygen's Twig runner caches results by template plus element properties (Twig::runTwig). The ACF link elements keep
+ * the same property value (a field reference) in every repeater row, so the href rendered for the first row was reused
+ * for all later rows and loops. This filter runs on every render, inside the active ACF loop, and recomputes the
+ * link attributes from the live row.
+ */
+add_filter('breakdance_frontend_element_attributes', function ($atts, $node = null, $element = '') {
+    if (!is_array($atts) || !is_string($element) || !in_array(ltrim($element, '\\'), [AcfContainerLink::class, AcfLink::class], true)) {
+        return $atts;
+    }
+
+    $content = $node['data']['properties']['content']['content'] ?? null;
+    if (!is_array($content) || ($content['link'] ?? '') === '') {
+        return $atts;
+    }
+
+    $link = resolveAcfLinkValue($content['link'], $content['link_dynamic_meta'] ?? null);
+    foreach (['href', 'target', 'rel'] as $name) {
+        $value = $link === false || $link === null ? '' : acfLinkAttribute($link, null, $name);
+        if ($value === '') {
+            unset($atts[$name]);
+        } else {
+            $atts[$name] = $value;
+        }
+    }
+
+    return $atts;
+}, 10, 3);
