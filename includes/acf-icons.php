@@ -1,9 +1,9 @@
 <?php
 
-namespace MyOxygenElements;
+namespace DynamicElementsForOxygen;
 
 /*
- * ACF select fields flagged with 'myoxygen_icons' => 1 offer the FontAwesome
+ * ACF select fields flagged with 'dyneo_icons' => 1 offer the FontAwesome
  * icons already installed in Oxygen's icon library. Values are stored as
  * "<icon set slug>|<icon slug>" so the SVG can be looked up when rendering.
  */
@@ -14,7 +14,7 @@ add_filter('acf/load_field/type=select', __NAMESPACE__ . '\\populateIconChoices'
 
 function populateIconChoices($field)
 {
-    if (empty($field['myoxygen_icons'])) {
+    if (empty($field['dyneo_icons'])) {
         return $field;
     }
 

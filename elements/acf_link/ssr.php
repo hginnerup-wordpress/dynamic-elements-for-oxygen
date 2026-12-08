@@ -4,13 +4,13 @@
 
 $contentProperties = $propertiesData['content']['content'] ?? [];
 $link = $contentProperties['link'] ?? null;
-$link = \MyOxygenElements\resolveAcfLinkValue(
+$link = \DynamicElementsForOxygen\resolveAcfLinkValue(
     $link,
     $contentProperties['link_dynamic_meta'] ?? null
 );
 
 if (is_array($link)) {
-    echo esc_html(\MyOxygenElements\acfLinkText($link));
+    echo esc_html(\DynamicElementsForOxygen\acfLinkText($link));
 }
 
 return true;

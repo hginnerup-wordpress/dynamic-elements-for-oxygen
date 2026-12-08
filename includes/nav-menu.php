@@ -1,6 +1,6 @@
 <?php
 
-namespace MyOxygenElements;
+namespace DynamicElementsForOxygen;
 
 /*
  * The WP Menu element: a menu from Appearance → Menus, chosen as "location:<slug>" (follows whatever
@@ -68,24 +68,27 @@ function navMenuLabel($source = '', $label = '')
         return $label;
     }
     $menu = navMenuFromSource((string) $source);
-    return $menu ? $menu->name : 'Menu';
+    return $menu ? $menu->name : __('Menu', 'dynamic-elements-for-oxygen');
 }
 
 /** Builder-only placeholder: says what is missing and what can be chosen. */
 function navMenuBuilderHint(string $source)
 {
     if ($source === '') {
-        $message = 'Choose a menu location or a menu in the element\'s Menu setting.';
+        $message = __('Choose a menu location or a menu in the element\'s Menu setting.', 'dynamic-elements-for-oxygen');
     } elseif (str_starts_with($source, 'location:')) {
-        $message = sprintf('No menu with items is assigned to the location "%s". Assign one in Appearance → Menus → Manage Locations.', substr($source, 9));
+        /* translators: %s: menu location slug */
+        $message = sprintf(__('No menu with items is assigned to the location "%s". Assign one in Appearance → Menus → Manage Locations.', 'dynamic-elements-for-oxygen'), substr($source, 9));
     } else {
-        $message = sprintf('The menu "%s" does not exist or has no items.', substr($source, 5));
+        /* translators: %s: menu slug */
+        $message = sprintf(__('The menu "%s" does not exist or has no items.', 'dynamic-elements-for-oxygen'), substr($source, 5));
     }
 
     $available = array_column(navMenuOptions(), 'text');
     $list = $available
-        ? '<br>Available: ' . implode(', ', array_map('esc_html', $available)) . '.'
-        : '<br>No menus exist yet. Create one in Appearance → Menus.';
+        /* translators: %s: comma-separated menu locations and menus */
+        ? '<br>' . esc_html(sprintf(__('Available: %s.', 'dynamic-elements-for-oxygen'), implode(', ', $available)))
+        : '<br>' . esc_html__('No menus exist yet. Create one in Appearance → Menus.', 'dynamic-elements-for-oxygen');
 
-    return '<div class="oxy-wp-menu-hint"><strong>WP Menu:</strong> ' . esc_html($message) . $list . '</div>';
+    return '<div class="dyneo-wp-menu-hint"><strong>' . esc_html__('WordPress Menu:', 'dynamic-elements-for-oxygen') . '</strong> ' . esc_html($message) . $list . '</div>';
 }

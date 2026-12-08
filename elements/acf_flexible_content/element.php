@@ -1,13 +1,13 @@
 <?php
 
-namespace MyOxygenElements;
+namespace DynamicElementsForOxygen;
 
-require_once WP_PLUGIN_DIR . '/oxygen/subplugins/oxygen-elements/elements/Container/element.php';
+require_once \__BREAKDANCE_DIR__ . '/subplugins/oxygen-elements/elements/Container/element.php';
 
 use function Breakdance\Elements\c;
 
 \Breakdance\ElementStudio\registerElementForEditing(
-    'MyOxygenElements\\AcfFlexibleContent',
+    'DynamicElementsForOxygen\\AcfFlexibleContent',
     plugin_relative_path(__DIR__)
 );
 
@@ -30,7 +30,7 @@ class AcfFlexibleContent extends \OxygenElements\Container
 
     static function className()
     {
-        return 'oxy-acf-flexible-content';
+        return 'dyneo-acf-flexible-content';
     }
     
     static function category()
@@ -40,7 +40,7 @@ class AcfFlexibleContent extends \OxygenElements\Container
 
     static function description()
     {
-        return "Renders each item of an ACF Flexible Content field - Each field row is mapped to a component based on the layout name, e.g. layout name `gallery` to component name `[prefix]Gallery`";
+        return 'Renders each row of an ACF Flexible Content field with the component named after its layout: layout `gallery` uses the component `[prefix]Gallery`.';
     }
 
     static function template()

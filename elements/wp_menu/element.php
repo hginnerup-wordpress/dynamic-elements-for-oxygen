@@ -1,13 +1,13 @@
 <?php
 
-namespace MyOxygenElements;
+namespace DynamicElementsForOxygen;
 
-require_once WP_PLUGIN_DIR . '/oxygen/subplugins/oxygen-elements/elements/Container/element.php';
+require_once \__BREAKDANCE_DIR__ . '/subplugins/oxygen-elements/elements/Container/element.php';
 
 use function Breakdance\Elements\c;
 
 \Breakdance\ElementStudio\registerElementForEditing(
-    'MyOxygenElements\\WpMenu',
+    'DynamicElementsForOxygen\\WpMenu',
     plugin_relative_path(__DIR__)
 );
 
@@ -35,7 +35,7 @@ class WpMenu extends \OxygenElements\Container
 
     static function name()
     {
-        return 'WP Menu';
+        return 'WordPress Menu';
     }
 
     static function slug()
@@ -45,7 +45,7 @@ class WpMenu extends \OxygenElements\Container
 
     static function className()
     {
-        return 'oxy-wp-menu';
+        return 'dyneo-wp-menu';
     }
 
     static function category()
@@ -93,7 +93,7 @@ class WpMenu extends \OxygenElements\Container
                         'path' => '',
                         'text' => 'text',
                         'value' => 'value',
-                        'fetchDataAction' => 'myoxygen_fetch_nav_menus',
+                        'fetchDataAction' => 'dyneo_fetch_nav_menus',
                         'fetchContextPath' => '',
                         'refetchPaths' => [],
                     ]]],
@@ -155,15 +155,15 @@ class WpMenu extends \OxygenElements\Container
     static function attributes()
     {
         return [
-            ['name' => 'aria-label', 'template' => '{{ myoxygen_nav_menu_label(content.menu.source, content.menu.label) }}'],
+            ['name' => 'aria-label', 'template' => '{{ dyneo_nav_menu_label(content.menu.source, content.menu.label) }}'],
         ];
     }
 
     static function additionalClasses()
     {
         return [
-            ['name' => 'oxy-wp-menu--styled', 'template' => "{% if content.menu.style != 'raw' %}yes{% endif %}"],
-            ['name' => 'oxy-wp-menu--vertical', 'template' => "{% if content.menu.style != 'raw' and content.menu.direction == 'vertical' %}yes{% endif %}"],
+            ['name' => 'dyneo-wp-menu--styled', 'template' => "{% if content.menu.style != 'raw' %}yes{% endif %}"],
+            ['name' => 'dyneo-wp-menu--vertical', 'template' => "{% if content.menu.style != 'raw' and content.menu.direction == 'vertical' %}yes{% endif %}"],
         ];
     }
 

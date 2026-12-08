@@ -31,27 +31,11 @@ if ($isRootRender && $postId === '' && is_preview() && !have_rows($fieldIdentifi
 $componentPrefix = (string) ($propertiesData['content']['field']['component_prefix'] ?? '');
 
 if ($isRootRender) {
-    do_action('myoxygen_flexible_render_begin');
+    do_action('dyneo_flexible_content_render_begin');
 }
 try {
 while (have_rows($fieldIdentifier, $postId)) {
-    
-    // ACF drops disabled layouts on the frontend and renumbers the loop, so every later row would build
-    // its sub-field names from the wrong index. Put a blank row back in each disabled slot (skipped below).
-    $loop = acf_get_loop('active');
-    if ((int) $loop['i'] === -1) {
-        $stored = acf_get_array(acf_get_metadata_by_field($loop['post_id'], ['name' => $loop['name']]));
-        $disabled = acf_get_field_type('flexible_content')->get_disabled_layouts($loop['post_id'], ['name' => $loop['name']] + $loop['field']);
-        // Only when ACF actually removed them: not in wp-admin or the builder, nor after ACF fixes this.
-        if ($disabled && count($loop['value']) + count($disabled) === count($stored)) {
-            sort($disabled);
-            foreach ($disabled as $index) {
-                array_splice($loop['value'], (int) $index, 0, [['acf_fc_layout' => '']]);
-            }
-            acf_update_loop('active', 'value', $loop['value']);
-        }
-    }
-
+    \DynamicElementsForOxygen\restoreDisabledLayouts();
     the_row();
 
     $layoutSlug = get_row_layout();
@@ -59,7 +43,7 @@ while (have_rows($fieldIdentifier, $postId)) {
         continue;
     }
 
-    $componentName = trim($componentPrefix . ucwords(str_replace(['_', '-'], ' ', $layoutSlug)));
+    $componentName = \DynamicElementsForOxygen\layoutTemplateTitle($componentPrefix, $layoutSlug);
     $component = get_posts([
         'post_type' => 'oxygen_block',
         'post_status' => 'publish',
@@ -70,8 +54,13 @@ while (have_rows($fieldIdentifier, $postId)) {
 
     if (empty($component)) {
         if (current_user_can('manage_options')) {
-            echo '<div class="oxygen-flexible-content-error">';
-            echo '<strong>Oxygen error:</strong> No component named <code>' . esc_html($componentName) . '</code> was found for ACF layout <code>' . esc_html($layoutSlug) . '</code>.';
+            echo '<div class="dyneo-flexible-content-error">';
+            printf(
+                /* translators: 1: component name, 2: ACF layout name */
+                esc_html__('ACF Flexible Content: no component named %1$s was found for the layout %2$s.', 'dynamic-elements-for-oxygen'),
+                '<code>' . esc_html($componentName) . '</code>',
+                '<code>' . esc_html($layoutSlug) . '</code>'
+            );
             echo '</div>';
         }
         continue;
@@ -82,7 +71,7 @@ while (have_rows($fieldIdentifier, $postId)) {
 }
 } finally {
     if ($isRootRender) {
-        do_action('myoxygen_flexible_render_end');
+        do_action('dyneo_flexible_content_render_end');
     }
 }
 

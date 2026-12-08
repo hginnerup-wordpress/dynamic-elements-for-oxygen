@@ -1,13 +1,13 @@
 <?php
 
-namespace MyOxygenElements;
+namespace DynamicElementsForOxygen;
 
-require_once WP_PLUGIN_DIR . '/oxygen/subplugins/oxygen-elements/elements/Text_Link/element.php';
+require_once \__BREAKDANCE_DIR__ . '/subplugins/oxygen-elements/elements/Text_Link/element.php';
 
 use function Breakdance\Elements\c;
 
 \Breakdance\ElementStudio\registerElementForEditing(
-    "MyOxygenElements\\AcfLink",
+    "DynamicElementsForOxygen\\AcfLink",
     plugin_relative_path(__DIR__)
 );
 
@@ -15,7 +15,7 @@ class AcfLink extends \OxygenElements\TextLink
 {
     static function name()
     {
-        return 'ACF Text Link';
+        return 'ACF Link';
     }
 
     static function slug()
@@ -36,9 +36,9 @@ class AcfLink extends \OxygenElements\TextLink
     static function attributes()
     {
       return [
-        ['name' => 'href', 'template' => '{{ myoxygen_acf_link_attribute(content.content.link, content.content.link_dynamic_meta, "href") }}'],
-        ['name' => 'target', 'template' => '{{ myoxygen_acf_link_attribute(content.content.link, content.content.link_dynamic_meta, "target") }}'],
-        ['name' => 'rel', 'template' => '{{ myoxygen_acf_link_attribute(content.content.link, content.content.link_dynamic_meta, "rel") }}'],
+        ['name' => 'href', 'template' => '{{ dyneo_acf_link_attribute(content.content.link, content.content.link_dynamic_meta, "href") }}'],
+        ['name' => 'target', 'template' => '{{ dyneo_acf_link_attribute(content.content.link, content.content.link_dynamic_meta, "target") }}'],
+        ['name' => 'rel', 'template' => '{{ dyneo_acf_link_attribute(content.content.link, content.content.link_dynamic_meta, "rel") }}'],
       ];
     }
 

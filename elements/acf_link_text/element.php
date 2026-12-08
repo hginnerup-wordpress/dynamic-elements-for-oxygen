@@ -1,11 +1,11 @@
 <?php
 
-namespace MyOxygenElements;
+namespace DynamicElementsForOxygen;
 
-require_once WP_PLUGIN_DIR . '/oxygen/subplugins/oxygen-elements/elements/Text/element.php';
+require_once \__BREAKDANCE_DIR__ . '/subplugins/oxygen-elements/elements/Text/element.php';
 
 \Breakdance\ElementStudio\registerElementForEditing(
-    'MyOxygenElements\\AcfLinkText',
+    'DynamicElementsForOxygen\\AcfLinkText',
     plugin_relative_path(__DIR__)
 );
 
@@ -13,7 +13,7 @@ class AcfLinkText extends \OxygenElements\Text
 {
     static function name()
     {
-        return 'ACF Link (Just text)';
+        return 'ACF Link Text';
     }
 
     static function slug()
@@ -23,7 +23,7 @@ class AcfLinkText extends \OxygenElements\Text
 
     static function className()
     {
-        return 'oxy-acf-link-text';
+        return 'dyneo-acf-link-text';
     }
 
     static function template()

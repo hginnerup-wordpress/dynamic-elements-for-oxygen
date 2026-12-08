@@ -1,14 +1,21 @@
 <?php
-
 /**
- * Plugin Name: Oxygen 6 ACF Integrations
- * Description: Adds Oxygen 6 elements for ACF links, ACF Flexible Content and WordPress menus.
- * Author: Henrik Nørgaard Ginnerup
- * License: GPLv2
- * Version: 1.1.0
+ * Plugin Name:       Dynamic Elements for Oxygen
+ * Plugin URI:        https://wordpress.org/plugins/dynamic-elements-for-oxygen/
+ * Description:       Oxygen Builder elements for what it cannot render on its own: ACF Flexible Content (each layout rendered by a matching component), ACF Link fields as links, buttons and link wrappers that work in repeaters, and WordPress menus from Appearance → Menus.
+ * Version:           2.0.0
+ * Requires at least: 6.0
+ * Tested up to:      7.1
+ * Requires PHP:      8.0
+ * Author:            Henrik Nørgaard Ginnerup
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       dynamic-elements-for-oxygen
  */
 
-namespace MyOxygenElements;
+namespace DynamicElementsForOxygen;
+
+defined('ABSPATH') || exit;
 
 /**
  * A directory of this plugin, relative to WP_PLUGIN_DIR.
@@ -27,10 +34,32 @@ function plugin_relative_path(string $dir): string
 require_once __DIR__ . '/includes/acf-fields.php';
 require_once __DIR__ . '/includes/acf-icons.php';
 require_once __DIR__ . '/includes/nav-menu.php';
+require_once __DIR__ . '/includes/flexible-content.php';
+require_once __DIR__ . '/classic/classic.php';
+
+/** Oxygen 6 runs on the Breakdance engine in "oxygen" mode; Breakdance itself and Oxygen 4 do not have its elements. */
+function is_oxygen6(): bool
+{
+    return defined('BREAKDANCE_MODE') && BREAKDANCE_MODE === 'oxygen' && defined('__BREAKDANCE_DIR__');
+}
+
+add_action('admin_notices', function () {
+    if (!current_user_can('activate_plugins') || is_oxygen6() || Classic\is_oxygen4()) {
+        return;
+    }
+    printf(
+        '<div class="notice notice-warning"><p>%s</p></div>',
+        esc_html__('Dynamic Elements for Oxygen needs Oxygen 6 or Oxygen 4 to be active. Its elements are not loaded.', 'dynamic-elements-for-oxygen')
+    );
+});
 
 add_action('breakdance_loaded', function () {
+    if (!is_oxygen6()) {
+        return;
+    }
+
     \Breakdance\AJAX\register_handler(
-        'myoxygen_fetch_acf_link_fields',
+        'dyneo_fetch_acf_link_fields',
         __NAMESPACE__ . '\\getAcfLinkFieldOptions',
         'edit',
         true,
@@ -38,7 +67,7 @@ add_action('breakdance_loaded', function () {
     );
 
     \Breakdance\AJAX\register_handler(
-        'myoxygen_fetch_nav_menus',
+        'dyneo_fetch_nav_menus',
         __NAMESPACE__ . '\\navMenuOptions',
         'edit',
         true,
@@ -46,38 +75,22 @@ add_action('breakdance_loaded', function () {
     );
 
     \Breakdance\PluginsAPI\PluginsController::getInstance()->registerTwigFunction(
-        'myoxygen_nav_menu_label',
+        'dyneo_nav_menu_label',
         __NAMESPACE__ . '\\navMenuLabel',
         '() => "Menu"'
     );
 
     \Breakdance\PluginsAPI\PluginsController::getInstance()->registerTwigFunction(
-        'myoxygen_acf_link_attribute',
+        'dyneo_acf_link_attribute',
         __NAMESPACE__ . '\\acfLinkAttribute',
         '() => ""'
     );
 
     \Breakdance\ElementStudio\registerSaveLocation(
         plugin_relative_path(__DIR__) . '/elements',
-        'MyOxygenElements',
+        'DynamicElementsForOxygen',
         'element',
-        'My Elements',
-        false
-    );
-
-    \Breakdance\ElementStudio\registerSaveLocation(
-        plugin_relative_path(__DIR__) . '/macros',
-        'MyOxygenElements',
-        'macro',
-        'My Macros',
-        false
-    );
-
-    \Breakdance\ElementStudio\registerSaveLocation(
-        plugin_relative_path(__DIR__) . '/presets',
-        'MyOxygenElements',
-        'preset',
-        'My Presets',
+        'Dynamic Elements for Oxygen',
         false
     );
 }, 8);
