@@ -8,7 +8,69 @@ Oxygen Builder elements for what it cannot render on its own: **ACF Flexible Con
 | ACF Link, ACF Container Link, ACF Link Text | yes | built into Oxygen 4 |
 | WordPress Menu | yes | built into Oxygen 4 |
 
-`readme.txt` is the WordPress.org page and the full user documentation: how layouts map to template titles, the prefix option, the icon field flag and the hooks.
+`readme.txt` is the WordPress.org page and the full reference: every property, the Oxygen 4 variant, the hooks and the icon field flag. Below is the short tour.
+
+## Page sections with ACF Flexible Content
+
+Editors put a page together from sections in the WordPress editor. Each section is a row of an ACF Flexible Content field:
+
+![Page sections in the WordPress editor](.wordpress-org/screenshot-1.png)
+
+The ACF Flexible Content element has no design of its own. For each row it renders the Oxygen **component named after the row's layout**. You design each kind of section once:
+
+1. In ACF, create a Flexible Content field with one layout per kind of section, e.g. `hero`, `text_image`, `call_to_action`.
+2. In Oxygen → Components, create one component per layout. Its title is your prefix plus the layout's *name* in Title Case, with `_` and `-` as spaces: `Section: Hero`, `Section: Text Image`, `Section: Call To Action`.
+
+   ![One component per layout](.wordpress-org/screenshot-2.png)
+
+3. Design each component and bind its texts, images and links to the layout's fields with Oxygen's ACF dynamic data. Give each binding a fallback text, so the component shows sample text while you edit it on its own.
+4. Place the **ACF Flexible Content** element (Add panel → Dynamic) in your page template, choose the field and type the prefix:
+
+   ![The element and its properties](.wordpress-org/screenshot-3.png)
+
+   | Property | What it does |
+   | --- | --- |
+   | Flexible Content Field | The ACF field to render. |
+   | Component Prefix | Text in front of every component title, e.g. `Section: `. Empty uses the bare layout name. |
+   | Post ID | Read the field from another post or from an options page (`option`). Empty is the current post. |
+
+A layout without a matching component shows a hint to administrators with the title it looked for; visitors see nothing.
+
+On **Oxygen 4**, the element renders a Reusable Part per row (the **Reusable Part prefix** property), and the dynamic data source **ACF Flexible Content row** reads the fields of the row being rendered:
+
+![Oxygen 4: a Reusable Part per row](.wordpress-org/screenshot-8.png)
+
+## ACF links
+
+An ACF Link field holds an address, a title and "open in a new tab"; Oxygen's link settings take only an address. Each of these elements has one property, **ACF Link Field**, and in a section component every row gets its own link.
+
+| Element | Use it for |
+| --- | --- |
+| ACF Link | A text link or button with the field's title. |
+| ACF Container Link | A link around other elements, e.g. a whole card. |
+| ACF Link Text | The link's title as plain text, e.g. "Read more" inside a container link. |
+
+![ACF Link as the hero's button](.wordpress-org/screenshot-4.png)
+
+![ACF Container Link around a card](.wordpress-org/screenshot-5.png)
+
+## WordPress Menu
+
+Shows a menu from Appearance → Menus, by location or by name, with WordPress's own markup (`current-menu-item`, `aria-current`).
+
+| Property | What it does |
+| --- | --- |
+| Menu | A menu location (follows the menu assigned to it) or a specific menu. |
+| Levels (0 = all) | 1 is a flat menu, 2 adds dropdowns. |
+| Output | Styled: dropdowns on hover and keyboard focus. Raw HTML: WordPress's markup only, for your own CSS. |
+| Direction | Horizontal or vertical (Styled only). |
+| Accessible label | The `aria-label` of the `<nav>`; empty uses the menu's name. |
+
+![The WordPress Menu element](.wordpress-org/screenshot-6.png)
+
+The finished page, with the menu's dropdown open:
+
+![The finished page](.wordpress-org/screenshot-7.png)
 
 ## Requirements
 
