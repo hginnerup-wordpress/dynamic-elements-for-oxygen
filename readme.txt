@@ -76,3 +76,4 @@ No. It needs Oxygen; Breakdance has elements of its own.
 * ACF Flexible Content for Oxygen 4, with the dynamic data source ACF Flexible Content row.
 * WordPress Menu element for Oxygen 6.
 * New identifiers: elements are `DynamicElementsForOxygen\…`, classes `dyneo-…`, hooks `dyneo_…`.
+* ACF Link and ACF Link Text show the field's label in the builder when there is no link to show, e.g. in a Flexible Content component, instead of "This element has no content".

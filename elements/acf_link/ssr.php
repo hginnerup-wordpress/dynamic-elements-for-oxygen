@@ -14,8 +14,10 @@ $link = \DynamicElementsForOxygen\resolveAcfLinkValue(
     $contentProperties['link_dynamic_meta'] ?? null
 );
 
-if (is_array($link)) {
-    echo esc_html(\DynamicElementsForOxygen\acfLinkText($link));
+$text = \DynamicElementsForOxygen\acfLinkText($link);
+if ($text === '') {
+    $text = \DynamicElementsForOxygen\acfLinkBuilderPlaceholder($contentProperties['link'] ?? null);
 }
+echo esc_html($text);
 
 return true;
