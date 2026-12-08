@@ -1,10 +1,10 @@
 === Dynamic Elements for Oxygen – ACF Flexible Content, Links & Menus ===
 Contributors: hginnerup
 Tags: oxygen, acf, flexible content, menu, dynamic data
-Requires at least: 6.0
+Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,10 @@ No. It needs Oxygen; Breakdance has elements of its own.
 8. Oxygen 4: the ACF Flexible Content element renders a Reusable Part per row. A layout without a Reusable Part shows a hint to editors only.
 
 == Changelog ==
+
+= 2.0.1 =
+* Requires WordPress 6.2: the icon queries prepare the table name too.
+* Oxygen 4: the Reusable Part is found without a meta query.
 
 = 2.0.0 =
 * First public release.

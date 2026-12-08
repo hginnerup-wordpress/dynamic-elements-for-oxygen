@@ -28,15 +28,20 @@ function flexible_field_choices(): array
 /** The published Reusable Part with this title. */
 function find_reusable_part(string $title): ?\WP_Post
 {
-    $parts = get_posts([
+    // Titles are all but unique, so the template type is checked here rather than with a meta query.
+    $templates = get_posts([
         'post_type' => 'ct_template',
         'post_status' => 'publish',
         'title' => $title,
-        'posts_per_page' => 1,
+        'posts_per_page' => -1,
         'no_found_rows' => true,
-        'meta_query' => [['key' => oxy_get_meta_prefix('ct_template_type'), 'value' => 'reusable_part']],
     ]);
-    return $parts[0] ?? null;
+    foreach ($templates as $template) {
+        if (oxy_get_post_meta($template->ID, 'ct_template_type', true) === 'reusable_part') {
+            return $template;
+        }
+    }
+    return null;
 }
 
 /** HTML of a Reusable Part, rendered like Oxygen's own Reusable element does. */

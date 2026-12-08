@@ -1,10 +1,10 @@
 <?php
 /**
  * Plugin Name:       Dynamic Elements for Oxygen – ACF Flexible Content, Links & Menus
- * Plugin URI:        https://wordpress.org/plugins/dynamic-elements-for-oxygen/
+ * Plugin URI:        https://github.com/hginnerup-wordpress/dynamic-elements-for-oxygen
  * Description:       Oxygen Builder elements for what it cannot render on its own: ACF Flexible Content (each layout rendered by a matching component), ACF Link fields as links, buttons and link wrappers that work in repeaters, and WordPress menus from Appearance → Menus.
- * Version:           2.0.0
- * Requires at least: 6.0
+ * Version:           2.0.1
+ * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            Henrik Nørgaard Ginnerup
  * License:           GPL-2.0-or-later
