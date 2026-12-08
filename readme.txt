@@ -45,6 +45,10 @@ Render a menu from Appearance → Menus, so editors keep managing navigation the
 * `dyneo_flexible_content_render_begin` and `dyneo_flexible_content_render_end` fire around each Flexible Content render (Oxygen 6), nested ones included, e.g. to alternate section backgrounds.
 * An ACF select field with `'dyneo_icons' => 1` offers the Font Awesome icons installed in Oxygen 6's icon library.
 
+= Development =
+
+Development happens on GitHub: https://github.com/hginnerup-wordpress/dynamic-elements-for-oxygen. Bug reports and pull requests are welcome.
+
 == Installation ==
 
 1. Install and activate Oxygen (6 or 4) and Advanced Custom Fields (Pro, for Flexible Content).
