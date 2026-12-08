@@ -49,10 +49,11 @@ function iconChoices()
     }
 
     global $wpdb;
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Oxygen's own icons table (name from Oxygen); values are prepared.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Oxygen's own icons table; read once per request.
     $rows = $wpdb->get_results(
         $wpdb->prepare(
-            "SELECT `name`, `slug`, `icon_set_slug` FROM `$table` WHERE `icon_set_slug` LIKE %s ORDER BY `name`, `icon_set_slug`",
+            "SELECT `name`, `slug`, `icon_set_slug` FROM %i WHERE `icon_set_slug` LIKE %s ORDER BY `name`, `icon_set_slug`",
+            $table,
             $wpdb->esc_like('FontAwesome') . '%'
         ),
         ARRAY_A
@@ -86,10 +87,11 @@ function iconSvg($value)
     [$setSlug, $iconSlug] = explode(ICON_VALUE_SEPARATOR, $value, 2);
 
     global $wpdb;
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Oxygen's own icons table (name from Oxygen); values are prepared.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Oxygen's own icons table; read once per request.
     $svg = $wpdb->get_var(
         $wpdb->prepare(
-            "SELECT `svg_code` FROM `$table` WHERE `icon_set_slug` = %s AND `slug` = %s LIMIT 1",
+            "SELECT `svg_code` FROM %i WHERE `icon_set_slug` = %s AND `slug` = %s LIMIT 1",
+            $table,
             $setSlug,
             $iconSlug
         )

@@ -27,7 +27,6 @@ if ($fieldIdentifier === '' || !function_exists('have_rows') || !function_exists
 
 $isRootRender = !acf_get_loop('active');
 $postId = $propertiesData['content']['field']['post_id'] ?? '';
-// $postId = is_numeric($postId) && (int) $postId > 0 ? (int) $postId : false;
 // In preview ACF reads the latest revision; when that revision holds no rows (content saved without
 // revisions), read the post itself. "post_<id>" is not numeric, so ACF does not swap it for the revision.
 if ($isRootRender && $postId === '' && is_preview() && !have_rows($fieldIdentifier) && get_the_ID()) {
