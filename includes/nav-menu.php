@@ -2,6 +2,8 @@
 
 namespace DynamicElementsForOxygen;
 
+defined('ABSPATH') || exit;
+
 /*
  * The WP Menu element: a menu from Appearance → Menus, chosen as "location:<slug>" (follows whatever
  * menu is assigned to the location) or "menu:<slug>" (one fixed menu).

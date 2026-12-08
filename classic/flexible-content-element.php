@@ -145,7 +145,7 @@ class FlexibleContentElement extends \OxyEl
             $loop = acf_get_loop('active');
             Rows::enter((string) $loop['name'], (int) $loop['i']);
             try {
-                echo render_reusable_part($part->ID); // Oxygen's own rendering; it escapes per element.
+                echo render_reusable_part($part->ID); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Oxygen's own rendering; it escapes per element.
             } finally {
                 Rows::leave();
             }

@@ -2,6 +2,8 @@
 
 namespace DynamicElementsForOxygen;
 
+defined('ABSPATH') || exit;
+
 require_once \__BREAKDANCE_DIR__ . '/subplugins/oxygen-elements/elements/Container_Link/element.php';
 
 \Breakdance\ElementStudio\registerElementForEditing(

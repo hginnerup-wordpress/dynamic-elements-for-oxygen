@@ -2,6 +2,8 @@
 
 namespace DynamicElementsForOxygen;
 
+defined('ABSPATH') || exit;
+
 require_once \__BREAKDANCE_DIR__ . '/subplugins/oxygen-elements/elements/Container/element.php';
 
 use function Breakdance\Elements\c;

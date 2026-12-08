@@ -1,5 +1,10 @@
 <?php
 
+defined('ABSPATH') || exit;
+
+// Oxygen includes this file inside its render method: the variables below are local to that call.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
 /** @var array $propertiesData */
 
 $contentProperties = $propertiesData['content']['content'] ?? [];

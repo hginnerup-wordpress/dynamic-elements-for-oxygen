@@ -2,6 +2,8 @@
 
 namespace DynamicElementsForOxygen;
 
+defined('ABSPATH') || exit;
+
 /*
  * ACF select fields flagged with 'dyneo_icons' => 1 offer the FontAwesome
  * icons already installed in Oxygen's icon library. Values are stored as
@@ -47,6 +49,7 @@ function iconChoices()
     }
 
     global $wpdb;
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Oxygen's own icons table (name from Oxygen); values are prepared.
     $rows = $wpdb->get_results(
         $wpdb->prepare(
             "SELECT `name`, `slug`, `icon_set_slug` FROM `$table` WHERE `icon_set_slug` LIKE %s ORDER BY `name`, `icon_set_slug`",
@@ -83,6 +86,7 @@ function iconSvg($value)
     [$setSlug, $iconSlug] = explode(ICON_VALUE_SEPARATOR, $value, 2);
 
     global $wpdb;
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Oxygen's own icons table (name from Oxygen); values are prepared.
     $svg = $wpdb->get_var(
         $wpdb->prepare(
             "SELECT `svg_code` FROM `$table` WHERE `icon_set_slug` = %s AND `slug` = %s LIMIT 1",

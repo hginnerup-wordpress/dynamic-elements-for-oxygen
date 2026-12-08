@@ -1,5 +1,10 @@
 <?php
 
+defined('ABSPATH') || exit;
+
+// Oxygen includes this file inside its render method: the variables below are local to that call.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
 /** @var array $propertiesData */
 /** @var int|null $repeaterItemNodeId */
 
@@ -66,6 +71,7 @@ while (have_rows($fieldIdentifier, $postId)) {
         continue;
     }
 
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Oxygen's own rendering of a published component; it escapes per element.
     echo \Breakdance\Render\renderGlobalBlock((int) $component->ID, $repeaterItemNodeId ?? null);
 
 }

@@ -2,6 +2,8 @@
 
 namespace DynamicElementsForOxygen;
 
+defined('ABSPATH') || exit;
+
 use function Breakdance\Elements\c;
 
 function acfLinkFieldControl()
