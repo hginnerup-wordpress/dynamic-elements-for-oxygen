@@ -1,0 +1,71 @@
+.oxy-wp-menu--styled ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.oxy-wp-menu--styled > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 1.5em;
+}
+
+.oxy-wp-menu--styled li {
+  position: relative;
+}
+
+.oxy-wp-menu--styled a {
+  display: block;
+  padding: 0.5em 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.oxy-wp-menu--styled a:hover,
+.oxy-wp-menu--styled a:focus-visible,
+.oxy-wp-menu--styled .current-menu-item > a,
+.oxy-wp-menu--styled .current-menu-ancestor > a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Horizontal: submenus drop down on hover and keyboard focus. */
+.oxy-wp-menu--styled:not(.oxy-wp-menu--vertical) .sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 12em;
+  padding: 0.5em 1em;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+}
+
+.oxy-wp-menu--styled:not(.oxy-wp-menu--vertical) .sub-menu .sub-menu {
+  top: 0;
+  left: 100%;
+}
+
+.oxy-wp-menu--styled:not(.oxy-wp-menu--vertical) li:hover > .sub-menu,
+.oxy-wp-menu--styled:not(.oxy-wp-menu--vertical) li:focus-within > .sub-menu {
+  display: block;
+}
+
+/* Vertical: a column with submenus indented and always open. */
+.oxy-wp-menu--vertical > ul {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.oxy-wp-menu--vertical .sub-menu {
+  padding-left: 1em;
+}
+
+.oxy-wp-menu-hint {
+  padding: 0.75em 1em;
+  border: 1px dashed currentColor;
+  font-size: 14px;
+  line-height: 1.5;
+}

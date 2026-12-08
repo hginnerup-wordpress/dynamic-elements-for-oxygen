@@ -2,10 +2,10 @@
 
 /**
  * Plugin Name: Oxygen 6 ACF Integrations
- * Description: Adds Oxygen 6 support for ACF links and Flexible Content.
+ * Description: Adds Oxygen 6 elements for ACF links, ACF Flexible Content and WordPress menus.
  * Author: Henrik Nørgaard Ginnerup
  * License: GPLv2
- * Version: 1.0.4
+ * Version: 1.1.0
  */
 
 namespace MyOxygenElements;
@@ -26,6 +26,7 @@ function plugin_relative_path(string $dir): string
 
 require_once __DIR__ . '/includes/acf-fields.php';
 require_once __DIR__ . '/includes/acf-icons.php';
+require_once __DIR__ . '/includes/nav-menu.php';
 
 add_action('breakdance_loaded', function () {
     \Breakdance\AJAX\register_handler(
@@ -34,6 +35,20 @@ add_action('breakdance_loaded', function () {
         'edit',
         true,
         []
+    );
+
+    \Breakdance\AJAX\register_handler(
+        'myoxygen_fetch_nav_menus',
+        __NAMESPACE__ . '\\navMenuOptions',
+        'edit',
+        true,
+        []
+    );
+
+    \Breakdance\PluginsAPI\PluginsController::getInstance()->registerTwigFunction(
+        'myoxygen_nav_menu_label',
+        __NAMESPACE__ . '\\navMenuLabel',
+        '() => "Menu"'
     );
 
     \Breakdance\PluginsAPI\PluginsController::getInstance()->registerTwigFunction(
