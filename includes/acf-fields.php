@@ -152,3 +152,20 @@ function acfLinkText($link)
 {
     return is_array($link) ? (string) ($link['text'] ?? $link['title'] ?? '') : '';
 }
+
+/**
+ * The text to show in the builder when a link element has nothing to render, e.g. inside a Flexible Content
+ * component, which has no row while it is edited: the selected field's label, so the element stays visible and
+ * can be styled. Empty outside the builder, where an empty link renders nothing.
+ */
+function acfLinkBuilderPlaceholder($value): string
+{
+    if (!function_exists('Breakdance\\isRequestFromBuilderSsr') || !\Breakdance\isRequestFromBuilderSsr()) {
+        return '';
+    }
+    $field = is_string($value) && $value !== '' && !str_starts_with($value, '[') && function_exists('acf_get_field')
+        ? acf_get_field($value)
+        : false;
+    $label = is_array($field) ? trim((string) ($field['label'] ?? '')) : '';
+    return $label !== '' ? $label : __('Link text', 'dynamic-elements-for-oxygen');
+}
