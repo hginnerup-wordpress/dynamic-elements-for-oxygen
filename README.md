@@ -84,6 +84,8 @@ Download the zip of the latest release (or `git archive`) and upload it under Pl
 
 Bug reports and pull requests are welcome. Please keep changes generic (no site-specific code), run `php -l` with PHP 8.0 or newer, and run [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the plugin before opening a pull request. Describe in the pull request which Oxygen version you tested with.
 
+Releases are made by the repository owner only: publishing a GitHub release (tag = `Version:` = `Stable tag`, plain `2.0.2`) deploys to WordPress.org after the owner approves it. Contributors and agents prepare the version bump by pull request and never create tags or releases.
+
 ## License
 
 GPL-2.0-or-later. See `LICENSE`.
