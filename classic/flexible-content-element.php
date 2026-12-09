@@ -11,15 +11,30 @@ use function DynamicElementsForOxygen\restoreDisabledLayouts;
 
 defined('ABSPATH') || exit;
 
-/** Flexible Content fields on the site, as field name => "Group: Label". */
+/**
+ * Flexible Content fields on the site at any depth (inside layouts, groups and repeaters), once per name, as
+ * field name => "Group: Label", with the labels of the fields around a nested one ("Group: Sections › Inner").
+ */
 function flexible_field_choices(): array
 {
     $choices = ['' => __('Choose a field', 'dynamic-elements-for-oxygen')];
+    $collect = function (array $field, string $prefix) use (&$collect, &$choices) {
+        $label = $prefix . $field['label'];
+        if ($field['type'] === 'flexible_content') {
+            $choices[$field['name']] ??= $label;
+            foreach ($field['layouts'] ?? [] as $layout) {
+                foreach ($layout['sub_fields'] ?? [] as $sub) {
+                    $collect($sub, $label . ' › ');
+                }
+            }
+        }
+        foreach ($field['sub_fields'] ?? [] as $sub) {
+            $collect($sub, $label . ' › ');
+        }
+    };
     foreach (acf_get_field_groups() as $group) {
         foreach (acf_get_fields($group) ?: [] as $field) {
-            if ($field['type'] === 'flexible_content') {
-                $choices[$field['name']] = $group['title'] . ': ' . $field['label'];
-            }
+            $collect($field, $group['title'] . ': ');
         }
     }
     return $choices;

@@ -4,7 +4,7 @@ Tags: oxygen, acf, flexible content, menu, dynamic data
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,7 +45,7 @@ The element itself has no design. For each row of the field it renders another O
 * A layout without a matching component shows a short hint to administrators (on Oxygen 4: to anyone who can edit posts), naming the title it looked for. Visitors see nothing.
 * Rows of a layout disabled in ACF are skipped, and the rows after them keep their own values.
 * For ACF Link fields inside a layout, use the ACF Link elements below.
-* Flexible Content fields can be nested: put another ACF Flexible Content element in a component.
+* Flexible Content fields can be nested, on Oxygen 6 and Oxygen 4: put another ACF Flexible Content element in the layout's component or Reusable Part, and choose the inner field.
 
 **Oxygen 4 (Classic):** the same steps, with Reusable Parts instead of components and **Reusable Part prefix** instead of Component Prefix. Oxygen 4 cannot list a layout's fields in its ACF dynamic data, so inside the Reusable Part use the dynamic data source **ACF Flexible Content row**. It lists every layout field with the same options as Oxygen's own ACF source. The element is under Helpers → Dynamic.
 
@@ -121,6 +121,9 @@ No. It needs Oxygen; Breakdance has elements of its own.
 8. Oxygen 4: the ACF Flexible Content element renders a Reusable Part per row. A layout without a Reusable Part shows a hint to editors only.
 
 == Changelog ==
+
+= 2.0.2 =
+* Oxygen 4: the ACF Flexible Content element lists Flexible Content fields at any depth, so a field inside a layout, group or repeater can be chosen for nesting.
 
 = 2.0.1 =
 * The plugin is named Dynamic Elements for Oxygen.
