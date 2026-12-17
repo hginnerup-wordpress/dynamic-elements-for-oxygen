@@ -122,3 +122,15 @@ add_filter('breakdance_frontend_element_attributes', function ($atts, $node = nu
 
     return $atts;
 }, 10, 3);
+
+/**
+ * Oxygen keeps a custom attribute whose value is empty (some attributes, such as download, are meant to be blank), so
+ * an id bound to an empty field rendered as id="", which is invalid HTML. An empty id is dropped; other attributes stay.
+ */
+add_filter('breakdance_frontend_element_attributes', function ($atts) {
+    if (is_array($atts) && isset($atts['id']) && trim((string) $atts['id']) === '') {
+        unset($atts['id']);
+    }
+
+    return $atts;
+}, 20);
